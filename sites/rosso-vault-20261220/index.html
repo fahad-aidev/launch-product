@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosso Vault — The Ferrari-only showroom</title>
+<meta name="description" content="Rosso Vault: an independent showroom that sells one marque only. Ferrari.">
+<meta name="theme-color" content="#0a0a0b">
+<style>
+:root{
+  --ink:#0a0a0b; --ink-2:#121214; --ink-3:#1b1b1f;
+  --rosso:#e10600; --rosso-deep:#8f0400; --giallo:#ffd21f;
+  --bone:#f4efe8; --mute:#a8a29a; --line:rgba(244,239,232,.12);
+  --serif:"Didot","Bodoni 72","Bodoni MT","Playfair Display",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);font:16px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+.eyebrow{font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--giallo)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5.4vw,4.2rem)}
+em{font-style:italic;color:var(--rosso)}
+
+/* ---------- ambient background ---------- */
+.glow{position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+   radial-gradient(60vw 50vh at 85% 10%,rgba(225,6,0,.22),transparent 60%),
+   radial-gradient(50vw 40vh at 0% 90%,rgba(225,6,0,.12),transparent 60%),
+   var(--ink)}
+.grain{position:fixed;inset:0;z-index:-1;opacity:.03;pointer-events:none;
+  background-image:repeating-linear-gradient(0deg,#fff 0 1px,transparent 1px 3px)}
+
+/* ---------- nav ---------- */
+.nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(14px) saturate(140%);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);background:rgba(10,10,11,.62);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem;white-space:nowrap;font-family:var(--serif);font-size:1.35rem;letter-spacing:.02em}
+.brand svg{width:34px;height:34px}
+.links{display:none;gap:2rem;font-size:.82rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.links a:hover{color:var(--bone)}
+.pill{display:inline-flex;align-items:center;gap:.5rem;padding:.7rem 1.2rem;border-radius:999px;
+  border:1px solid var(--rosso);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:.3s}
+@media(max-width:480px){.pill{padding:.55rem .9rem;font-size:.66rem;letter-spacing:.1em}.brand{font-size:1.15rem}}
+.pill:hover{background:var(--rosso)}
+@media(min-width:860px){.links{display:flex}}
+
+/* ---------- buttons ---------- */
+.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:.6rem;padding:1.05rem 1.7rem;
+  border-radius:999px;font-size:.82rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;transition:transform .35s,box-shadow .35s}
+.btn-red{background:linear-gradient(135deg,var(--rosso),var(--rosso-deep));box-shadow:0 14px 40px -12px rgba(225,6,0,.7)}
+.btn-ghost{border:1px solid var(--line)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.35) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .8s}
+.btn:hover{transform:translateY(-3px)}
+.btn:hover::after{transform:translateX(120%)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:calc(100svh - 68px);display:grid;align-content:center;padding:4rem 0 3rem;overflow:hidden}
+.hero h1{font-size:clamp(3.2rem,11vw,9.5rem);margin:.9rem 0 1.2rem}
+.hero h1 span{display:block}
+.hero h1 .red{background:linear-gradient(100deg,var(--rosso) 10%,#ff5a3c 45%,var(--rosso) 80%);background-size:200% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s linear infinite}
+.hero p.lead{max-width:34rem;color:var(--mute);font-size:clamp(1rem,1.6vw,1.15rem)}
+.cta-row{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.fade{opacity:0;transform:translateY(24px);animation:up .9s cubic-bezier(.2,.7,.2,1) forwards}
+.d1{animation-delay:.1s}.d2{animation-delay:.25s}.d3{animation-delay:.4s}.d4{animation-delay:.55s}.d5{animation-delay:.8s}
+
+.stage{position:relative;margin-top:3rem;height:clamp(170px,30vw,330px)}
+.road{position:absolute;left:-10vw;right:-10vw;bottom:8%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--line) 20%,var(--line) 80%,transparent)}
+.streak{position:absolute;height:2px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--rosso));
+  animation:streak 1.6s linear infinite;opacity:.8}
+.streak:nth-child(2){top:38%;width:30%;animation-delay:.3s}
+.streak:nth-child(3){top:55%;width:45%;animation-delay:.8s;background:linear-gradient(90deg,transparent,var(--giallo))}
+.streak:nth-child(4){top:70%;width:25%;animation-delay:1.1s}
+.car{position:absolute;left:50%;bottom:6%;width:min(860px,96vw);transform:translateX(-50%);
+  filter:drop-shadow(0 30px 40px rgba(225,6,0,.35));animation:hover 4s ease-in-out infinite}
+.car .wheel{transform-box:fill-box;transform-origin:center;animation:spin .6s linear infinite}
+.halo{position:absolute;left:50%;bottom:-30%;width:80%;height:80%;transform:translateX(-50%);
+  background:radial-gradient(closest-side,rgba(225,6,0,.45),transparent);filter:blur(30px)}
+
+/* ---------- marquee ---------- */
+.marquee{border-block:1px solid var(--line);overflow:hidden;padding:1.1rem 0;background:var(--ink-2)}
+.track{display:flex;gap:3rem;width:max-content;animation:slide 32s linear infinite;
+  font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.2rem);white-space:nowrap}
+.track span{display:flex;align-items:center;gap:3rem}
+.track i{width:8px;height:8px;border-radius:50%;background:var(--rosso);display:inline-block}
+
+/* ---------- sections ---------- */
+section{padding:clamp(4.5rem,10vw,8rem) 0}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:1.5rem;margin-bottom:3rem}
+.head p{max-width:28rem;color:var(--mute)}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--ink);padding:2rem 1.4rem}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(2.4rem,5vw,3.6rem);color:var(--bone)}
+.stat b sup{font-size:.4em;color:var(--rosso);margin-left:.15em}
+.stat span{color:var(--mute);font-size:.9rem}
+@media(min-width:860px){.stats{grid-template-columns:repeat(4,1fr)}}
+
+/* models */
+.grid{display:grid;gap:1.2rem}
+@media(min-width:700px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1040px){.grid{grid-template-columns:repeat(3,1fr)}}
+.model{position:relative;padding:1.6rem;border-radius:var(--r);border:1px solid var(--line);
+  background:linear-gradient(160deg,var(--ink-3),var(--ink-2));overflow:hidden;transition:transform .45s,border-color .45s,box-shadow .45s}
+.model::before{content:"";position:absolute;inset:auto -30% -60% -30%;height:80%;
+  background:radial-gradient(closest-side,rgba(225,6,0,.35),transparent);opacity:0;transition:opacity .5s}
+.model:hover{transform:translateY(-6px);border-color:rgba(225,6,0,.55);box-shadow:0 30px 60px -30px rgba(225,6,0,.6)}
+.model:hover::before{opacity:1}
+.model .tag{display:inline-block;font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;padding:.35rem .7rem;
+  border-radius:999px;background:rgba(255,210,31,.1);color:var(--giallo);border:1px solid rgba(255,210,31,.25)}
+.model h3{font-size:2rem;margin:1.1rem 0 .3rem}
+.model .kind{color:var(--mute);font-size:.9rem}
+.model svg{width:100%;height:auto;margin:1.2rem 0 .6rem;position:relative}
+.specs{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:1rem;font-size:.82rem;position:relative}
+.specs div b{display:block;font-family:var(--serif);font-weight:400;font-size:1.4rem}
+.specs div span{color:var(--mute);letter-spacing:.08em;text-transform:uppercase;font-size:.68rem}
+
+/* experience */
+.steps{display:grid;gap:1.2rem;counter-reset:s}
+@media(min-width:860px){.steps{grid-template-columns:repeat(4,1fr)}}
+.step{position:relative;padding:1.6rem 1.4rem;border-top:2px solid var(--line);counter-increment:s;transition:border-color .4s}
+.step:hover{border-color:var(--rosso)}
+.step::before{content:"0" counter(s);font-family:var(--serif);font-size:3rem;color:var(--rosso);line-height:1}
+.step h3{font-size:1.45rem;margin:.9rem 0 .5rem}
+.step p{color:var(--mute);font-size:.95rem}
+
+/* atelier split */
+.split{display:grid;gap:2.5rem;align-items:center}
+@media(min-width:900px){.split{grid-template-columns:1.05fr 1fr}}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.sw{aspect-ratio:1;border-radius:var(--r);position:relative;overflow:hidden;border:1px solid var(--line);transition:transform .4s}
+.sw:hover{transform:scale(1.04)}
+.sw::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,.35),transparent 45%)}
+.sw small{position:absolute;left:.8rem;bottom:.6rem;z-index:1;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase}
+.list{list-style:none;margin-top:1.6rem;display:grid;gap:.9rem}
+.list li{display:flex;gap:.9rem;color:var(--mute)}
+.list li::before{content:"";flex:none;width:22px;height:2px;margin-top:.8rem;background:var(--rosso)}
+
+/* quote */
+.quote{text-align:center;max-width:58rem;margin-inline:auto}
+.quote blockquote{font-family:var(--serif);font-size:clamp(1.7rem,4vw,3rem);line-height:1.2}
+.quote cite{display:block;margin-top:1.6rem;font-style:normal;color:var(--mute);letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+
+/* cta */
+.cta{position:relative;border-radius:calc(var(--r) * 1.6);padding:clamp(3rem,7vw,5.5rem) clamp(1.5rem,5vw,4rem);overflow:hidden;
+  background:linear-gradient(120deg,var(--rosso-deep),var(--rosso),#ff3d1f,var(--rosso-deep));background-size:300% 300%;animation:flow 12s ease infinite}
+.cta h2{max-width:14ch}
+.cta p{max-width:32rem;margin:1.2rem 0 2rem;color:rgba(255,255,255,.85)}
+.cta .btn{background:var(--ink);color:var(--bone)}
+.cta .ring{position:absolute;right:-8rem;top:50%;width:26rem;height:26rem;border-radius:50%;
+  border:1px solid rgba(255,255,255,.25);transform:translateY(-50%);animation:spin 30s linear infinite}
+.cta .ring::after{content:"";position:absolute;top:-5px;left:50%;width:10px;height:10px;border-radius:50%;background:var(--giallo)}
+.visit{display:grid;gap:1.5rem;margin-top:3rem}
+@media(min-width:760px){.visit{grid-template-columns:repeat(3,1fr)}}
+.visit div{border-left:2px solid var(--rosso);padding-left:1rem}
+.visit b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.visit span{color:var(--mute);font-size:.92rem}
+
+footer{border-top:1px solid var(--line);padding:2.5rem 0;color:var(--mute);font-size:.82rem}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem}
+
+/* ---------- scroll reveal (progressive) ---------- */
+@supports (animation-timeline: view()){
+  .reveal{animation:up linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
+}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes sheen{to{background-position:-200% 0}}
+@keyframes hover{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-6px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes streak{from{left:110%}to{left:-60%}}
+@keyframes slide{to{transform:translateX(-50%)}}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+  .fade{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- Shared car silhouette, reused by every card -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="paint" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff3b2a"/><stop offset=".55" stop-color="#e10600"/><stop offset="1" stop-color="#6d0300"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#3a3f4a"/><stop offset="1" stop-color="#0d0f13"/>
+    </linearGradient>
+    <symbol id="wheel" viewBox="0 0 80 80">
+      <circle cx="40" cy="40" r="38" fill="#0b0b0c"/>
+      <circle cx="40" cy="40" r="27" fill="#2a2a2e" stroke="#55555c" stroke-width="2"/>
+      <g stroke="#8a8a92" stroke-width="5" stroke-linecap="round">
+        <path d="M40 16v48M16 40h48M23 23l34 34M57 23L23 57"/>
+      </g>
+      <circle cx="40" cy="40" r="8" fill="#ffd21f"/>
+    </symbol>
+  </defs>
+</svg>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Rosso Vault home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#e10600" stroke-width="2"/><path d="M11 28V12h9a5 5 0 0 1 0 10h-9m8 0 7 6" fill="none" stroke="#f4efe8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="30" cy="12" r="2.4" fill="#ffd21f"/></svg>
+      Rosso Vault
+    </a>
+    <nav class="links" aria-label="Primary">
+      <a href="#collection">Collection</a><a href="#experience">Experience</a><a href="#atelier">Atelier</a><a href="#visit">Visit</a>
+    </nav>
+    <a class="pill" href="#visit">Book a viewing</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow fade d1">Independent showroom · One marque only</p>
+      <h1 class="fade d2"><span>Only red.</span><span class="red">Only Ferrari.</span></h1>
+      <p class="lead fade d3">We sell exactly one kind of car. No crossovers in the corner, no "while you're here" hatchbacks. Just the prancing ones, under perfect light, with an espresso that's waiting before you've parked.</p>
+      <div class="cta-row fade d4">
+        <a class="btn btn-red" href="#collection">See the collection →</a>
+        <a class="btn btn-ghost" href="#visit">Private viewing</a>
+      </div>
+    </div>
+
+    <div class="stage fade d5" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="streak"></div><div class="streak"></div><div class="streak"></div>
+      <div class="road"></div>
+      <svg class="car" viewBox="0 0 900 260">
+        <ellipse cx="450" cy="238" rx="380" ry="14" fill="#000" opacity=".6"/>
+        <path d="M60 190c-6-28 8-48 40-58l120-30c40-30 100-62 190-70 90-6 170 8 240 52l120 20c40 8 60 28 64 56l2 30H70z" fill="url(#paint)"/>
+        <path d="M300 96c40-30 92-50 160-54 64-2 116 10 160 40l-10 14H330z" fill="url(#glass)"/>
+        <path d="M455 44l-8 52M560 60l-14 36" stroke="#e10600" stroke-width="6"/>
+        <path d="M120 150h170M560 140c60 2 120 8 190 22" stroke="#ff6a55" stroke-width="2" opacity=".55" fill="none"/>
+        <path d="M650 150c30 0 60 6 80 16" stroke="#0a0a0b" stroke-width="7" stroke-linecap="round"/>
+        <rect x="790" y="168" width="40" height="8" rx="4" fill="#ffd21f"/>
+        <rect x="62" y="164" width="34" height="9" rx="4" fill="#ff2a1a"/>
+        <use href="#wheel" class="wheel" x="160" y="150" width="96" height="96"/>
+        <use href="#wheel" class="wheel" x="640" y="150" width="96" height="96"/>
+      </svg>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee" aria-hidden="true">
+    <div class="track">
+      <span>Rosso Corsa <i></i> Giallo Modena <i></i> V12 <i></i> Hybrid V6 <i></i> Maranello-built <i></i> Allocation advice <i></i> Certified pre-owned <i></i></span>
+      <span>Rosso Corsa <i></i> Giallo Modena <i></i> V12 <i></i> Hybrid V6 <i></i> Maranello-built <i></i> Allocation advice <i></i> Certified pre-owned <i></i></span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <section>
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><b>1<sup>marque</sup></b><span>and we'll never add a second</span></div>
+        <div class="stat"><b>12</b><span>cars on the floor, lit like a gallery</span></div>
+        <div class="stat"><b>0</b><span>crossovers parked "just for comparison"</span></div>
+        <div class="stat"><b>3<sup>min</sup></b><span>from "hello" to your first espresso</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COLLECTION -->
+  <section id="collection">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><p class="eyebrow">The collection</p><h2>Six ways to be <em>late</em> for nothing.</h2></div>
+        <p>A rotating floor of new and certified pre-owned cars. Availability changes weekly, so ask us what's in the vault today.</p>
+      </div>
+
+      <div class="grid">
+        <article class="model reveal">
+          <span class="tag">Berlinetta</span>
+          <h3>296 GTB</h3><p class="kind">Mid-engine hybrid V6</p>
+          <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M20 66c-2-10 4-18 16-21l40-10c16-12 38-22 72-24 32-2 60 4 84 18l40 8c14 3 20 10 21 20v9H24z" fill="url(#paint)"/><path d="M104 34c14-10 32-17 56-18 22 0 40 4 54 13l-4 5H112z" fill="url(#glass)"/><use href="#wheel" x="50" y="50" width="38" height="38"/><use href="#wheel" x="212" y="50" width="38" height="38"/></svg>
+          <div class="specs"><div><b>830</b><span>cv</span></div><div><b>V6 + E</b><span>Power</span></div><div><b>On request</b><span>Price</span></div></div>
+        </article>
+
+        <article class="model reveal">
+          <span class="tag">Supercar</span>
+          <h3>SF90 Stradale</h3><p class="kind">Plug-in hybrid V8, all-wheel drive</p>
+          <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 68c-2-12 6-20 18-22l46-12c14-10 34-20 68-21 30-1 58 6 82 20l38 6c14 3 20 10 21 21v8H22z" fill="url(#paint)"/><path d="M110 33c12-9 28-15 50-16 22 0 38 4 52 12l-4 6H116z" fill="url(#glass)"/><use href="#wheel" x="48" y="50" width="38" height="38"/><use href="#wheel" x="214" y="50" width="38" height="38"/></svg>
+          <div class="specs"><div><b>1,000</b><span>cv</span></div><div><b>V8 + 3E</b><span>Power</span></div><div><b>On request</b><span>Price</span></div></div>
+        </article>
+
+        <article class="model reveal">
+          <span class="tag">Grand tourer</span>
+          <h3>12Cilindri</h3><p class="kind">Front-mid V12, naturally aspirated</p>
+          <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M16 66c0-10 8-16 20-18l80-8c20-14 40-24 70-25 26 0 48 8 66 22l24 4c12 2 18 10 18 20v9H20z" fill="url(#paint)"/><path d="M150 34c12-10 26-14 40-14 16 0 28 6 38 16l-4 4H156z" fill="url(#glass)"/><use href="#wheel" x="46" y="50" width="38" height="38"/><use href="#wheel" x="214" y="50" width="38" height="38"/></svg>
+          <div class="specs"><div><b>830</b><span>cv</span></div><div><b>V12</b><span>Power</span></div><div><b>On request</b><span>Price</span></div></div>
+        </article>
+
+        <article class="model reveal">
+          <span class="tag">Four-door</span>
+          <h3>Purosangue</h3><p class="kind">Four doors, four seats, one V12</p>
+          <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M18 64c0-12 8-18 20-20l50-8c18-14 40-22 72-23 34 0 58 8 78 22l26 6c12 3 18 10 18 20v9H22z" fill="url(#paint)"/><path d="M100 34c16-11 36-16 60-16 26 0 44 5 60 15l-4 4H106z" fill="url(#glass)"/><path d="M160 18v20" stroke="#6d0300" stroke-width="3"/><use href="#wheel" x="44" y="46" width="42" height="42"/><use href="#wheel" x="212" y="46" width="42" height="42"/></svg>
+          <div class="specs"><div><b>725</b><span>cv</span></div><div><b>V12</b><span>Power</span></div><div><b>On request</b><span>Price</span></div></div>
+        </article>
+
+        <article class="model reveal">
+          <span class="tag">Open top</span>
+          <h3>Roma Spider</h3><p class="kind">Front-mid V8, soft top</p>
+          <svg viewBox="0 0 300 90" aria-hidden="true"><path d="M16 66c0-10 8-16 20-18l78-8c22-6 50-8 80-6 24 2 42 8 58 18l18 4c12 2 18 10 18 20v8H20z" fill="url(#paint)"/><path d="M150 36c8-6 18-8 30-6l-6 6z" fill="url(#glass)"/><path d="M190 32c10-2 20 0 28 4" stroke="#0a0a0b" stroke-width="4" stroke-linecap="round" fill="none"/><use href="#wheel" x="46" y="50" width="38" height="38"/><use href="#wheel" x="214" y="50" width="38" height="38"/></svg>
+          <div class="specs"><div><b>620</b><span>cv</span></div><div><b>V8</b><span>Power</span></div><div><b>On request</b><span>Price</span></div></div>
+        </article>
+
+        <article class="model reveal">
+          <span class="tag">Certified pre-owned</span>
+          <h3>The Vault</h3><p class="kind">Inspected, documented, and ready for a second love story</p>
+          <svg viewBox="0 0 300 90" aria-hidden="true"><rect x="20" y="10" width="260" height="70" rx="14" fill="none" stroke="#e10600" stroke-width="2" stroke-dasharray="6 6"/><path d="M60 62c-2-8 4-14 12-16l30-8c12-9 28-16 52-17 22-1 42 4 58 14l28 6c10 2 14 8 15 15v6H64z" fill="url(#paint)" opacity=".9"/><use href="#wheel" x="84" y="50" width="28" height="28"/><use href="#wheel" x="196" y="50" width="28" height="28"/></svg>
+          <div class="specs"><div><b>Varies</b><span>Model</span></div><div><b>Full</b><span>History</span></div><div><b>Ask us</b><span>Price</span></div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPERIENCE -->
+  <section id="experience" style="background:var(--ink-2)">
+    <div class="wrap">
+      <div class="head reveal">
+        <div><p class="eyebrow">The experience</p><h2>From first rev to <em>your</em> garage.</h2></div>
+        <p>Buying a car like this should feel like an occasion, not a transaction.</p>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><h3>Private viewing</h3><p>The showroom is yours for an hour. Lights dimmed, one car lit, no one hovering.</p></div>
+        <div class="step reveal"><h3>Specify</h3><p>Sit with our specialist and pick paint, leather and stitching until it feels like yours.</p></div>
+        <div class="step reveal"><h3>The drive</h3><p>A test drive on an open road we chose very carefully. Windows down is mandatory.</p></div>
+        <div class="step reveal"><h3>Handover</h3><p>A covered reveal, a full tank, and a photo you will set as your wallpaper for years.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ATELIER -->
+  <section id="atelier">
+    <div class="wrap split">
+      <div class="reveal">
+        <p class="eyebrow">The atelier</p>
+        <h2>Red is a <em>starting</em> point.</h2>
+        <p style="color:var(--mute);margin-top:1.2rem;max-width:32rem">Our specification lounge has paint panels, leather swatches and a very patient specialist. Bring a photo of your favourite jacket; we've matched stranger things.</p>
+        <ul class="list">
+          <li>Paint panels and leather samples you can touch in daylight</li>
+          <li>Help understanding allocation, timelines and options</li>
+          <li>Storage, servicing and collection after you buy</li>
+        </ul>
+      </div>
+      <div class="swatches reveal" aria-label="Paint colours">
+        <div class="sw" style="background:#e10600"><small>Rosso Corsa</small></div>
+        <div class="sw" style="background:#ffd21f;color:#111"><small>Giallo Modena</small></div>
+        <div class="sw" style="background:#7a0a12"><small>Rosso Mugello</small></div>
+        <div class="sw" style="background:#1d2a44"><small>Blu Pozzi</small></div>
+        <div class="sw" style="background:#f2efe9;color:#111"><small>Bianco Avus</small></div>
+        <div class="sw" style="background:#141416"><small>Nero Daytona</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section style="padding-top:0">
+    <div class="wrap quote reveal">
+      <blockquote>“I came in for a brochure. I left with a delivery date and a strong opinion about stitching colours.”</blockquote>
+      <cite>A very happy (and fictional) customer</cite>
+    </div>
+  </section>
+
+  <!-- CTA + VISIT -->
+  <section id="visit" style="padding-top:0">
+    <div class="wrap">
+      <div class="cta reveal">
+        <div class="ring" aria-hidden="true"></div>
+        <p class="eyebrow" style="color:#fff">Private viewings</p>
+        <h2>Your hour in the Vault is waiting.</h2>
+        <p>Pick a time and we'll clear the floor, warm the engine and have the espresso ready when you arrive.</p>
+        <a class="btn" href="#top">Book a viewing →</a>
+      </div>
+      <div class="visit reveal">
+        <div><b>Showroom</b><span>Viewings by appointment, seven days a week</span></div>
+        <div><b>Hours</b><span>Mon–Sat 10:00–19:00 · Sun by request</span></div>
+        <div><b>After the sale</b><span>Servicing, storage and collection from your door</span></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Rosso Vault. A demo concept built for the Launch-in-a-Day workshop.</span>
+    <span>Rosso Vault is fictional and is not affiliated with Ferrari S.p.A. Ferrari and model names are trademarks of their owners.</span>
+  </div>
+</footer>
+</body>
+</html>
